@@ -12,7 +12,7 @@ export default function Home() {
   const [newsletterForm, setNewsletterForm] = useState({ name: '', email: '' });
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const checkMobile = () => setIsMobile(window.matchMedia('(max-width: 767px)').matches);
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
