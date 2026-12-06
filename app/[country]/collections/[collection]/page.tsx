@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { isMarket, markets, marketIds } from "@/lib/markets";
 import { getCollectionsForMarket } from "@/lib/collections";
-import { getProductsInCollection } from "@/lib/catalogue";
+import { getProductsInCollection, localizeProduct } from "@/lib/catalogue";
 import CollectionGrid from "./CollectionGrid";
 
 // Rugs, Throws, Chaguar and any later collection. A collection exists in a
@@ -21,11 +21,12 @@ export default async function CollectionPage({ params }: PageProps<'/[country]/c
   if (!isMarket(country)) notFound();
   const collection = getCollectionsForMarket(country).find((c) => c.id === id);
   if (!collection) notFound();
+  const language = markets[country].language;
 
   return (
     <CollectionGrid
-      title={collection.name[markets[country].language]}
-      products={getProductsInCollection(collection.id)}
+      title={collection.name[language]}
+      products={getProductsInCollection(collection.id).map((p) => localizeProduct(p, language))}
     />
   );
 }

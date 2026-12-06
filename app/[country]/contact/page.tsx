@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { useCountry, useDictionary } from "@/app/components/useDictionary";
 
 const inputStyle: React.CSSProperties = {
   fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)',
@@ -11,6 +12,8 @@ const inputStyle: React.CSSProperties = {
 };
 
 function ContactForm() {
+  const country = useCountry();
+  const t = useDictionary();
   const params = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -47,7 +50,7 @@ function ContactForm() {
       setSubmitted(true);
     } catch (error) {
       console.error('Error sending form:', error);
-      alert('Failed to send message. Please try again.');
+      alert(t.contact.error);
     } finally {
       setSending(false);
     }
@@ -57,18 +60,18 @@ function ContactForm() {
     <div style={{ background: '#ffffff', minHeight: '100vh' }}>
       {/* Header */}
       <header style={{ position: 'fixed', top: 0, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', padding: isMobile ? '8px 16px 12px 16px' : '8px 60px 16px 60px', background: '#ffffff', zIndex: 1000, flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 0 }}>
-        <Link href="/" style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
+        <Link href={`/${country}`} style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
           estudio malva<span style={{ color: 'var(--clay)', fontSize: '1.3em' }}>.</span>
         </Link>
         <nav style={{ display: 'flex', gap: isMobile ? 16 : 50, alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end', width: isMobile ? '100%' : 'auto' }}>
-          <Link href="/collections" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Collections
+          <Link href={`/${country}/collections`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.collections}
           </Link>
-          <Link href="/thejournal" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Journal
+          <Link href={`/${country}/thejournal`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.journal}
           </Link>
-          <Link href="/contact" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Contact
+          <Link href={`/${country}/contact`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.contact}
           </Link>
         </nav>
       </header>
@@ -79,7 +82,7 @@ function ContactForm() {
         <div style={{ flex: 1, overflow: 'hidden', background: '#f5f5f5', height: isMobile ? 300 : '100%' }}>
           <img
             src="/contact.jpg"
-            alt="Fibers"
+            alt={t.contact.alt}
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -102,13 +105,13 @@ function ContactForm() {
           {submitted ? (
             <div style={{ padding: '40px', textAlign: 'center' }}>
               <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 14, color: 'var(--ink)', margin: 0 }}>
-                Thank you for reaching out. We'll be in touch soon.
+                {t.contact.thanks}
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24, padding: '40px', minHeight: 320, justifyContent: 'center' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Name</label>
+                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.contact.name}</label>
                 <input
                   type="text"
                   required
@@ -119,7 +122,7 @@ function ContactForm() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email</label>
+                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.contact.email}</label>
                 <input
                   type="email"
                   required
@@ -130,7 +133,7 @@ function ContactForm() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Product</label>
+                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.contact.product}</label>
                 <input
                   type="text"
                   style={inputStyle}
@@ -140,7 +143,7 @@ function ContactForm() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Message</label>
+                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.contact.message}</label>
                 <textarea
                   required
                   style={{ ...inputStyle, resize: 'none', height: 100, borderBottom: '1px solid #ccc' }}
@@ -154,7 +157,7 @@ function ContactForm() {
                 disabled={sending}
                 style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', background: 'none', border: 'none', cursor: sending ? 'default' : 'pointer', alignSelf: isMobile ? 'center' : 'flex-start', padding: 0, opacity: sending ? 0.7 : 1, textDecoration: 'none' }}
               >
-                {sending ? '[SENDING]' : '[SEND]'}
+                {sending ? t.contact.sending : t.contact.send}
               </button>
             </form>
           )}
@@ -166,7 +169,7 @@ function ContactForm() {
         <div style={{ maxWidth: 1400, margin: '0 auto', display: isMobile ? 'flex' : 'grid', gridTemplateColumns: isMobile ? undefined : '1fr 1fr 1fr', gap: isMobile ? 20 : 60, marginBottom: 40, flexDirection: isMobile ? 'column' : undefined, textAlign: isMobile ? 'center' : undefined, alignItems: isMobile ? 'center' : undefined }}>
           {/* Left Column - Contact */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: 8 }}>Email</p>
+            <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: 8 }}>{t.footer.email}</p>
             <a href="mailto:sales@estudiomalva.com" style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1.85 }}>
               sales@estudiomalva.com
             </a>
@@ -175,7 +178,7 @@ function ContactForm() {
           {/* Middle Column - Location */}
           <div style={{ display: 'flex', justifyContent: isMobile ? 'center' : 'center', alignItems: 'flex-start' }}>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center' }}>
-              Made in Argentina
+              {t.footer.madeIn}
             </p>
           </div>
 
@@ -190,7 +193,7 @@ function ContactForm() {
         {/* Bottom Copyright */}
         <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 12, textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)', margin: 0, opacity: 0.7 }}>
-            © 2026 estudio malva. All rights reserved.
+            {t.footer.rights}
           </p>
         </div>
       </footer>

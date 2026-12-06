@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { useCountry, useDictionary } from "@/app/components/useDictionary";
 
 export default function Journal() {
+  const country = useCountry();
+  const t = useDictionary();
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -56,18 +59,18 @@ export default function Journal() {
 
       {/* Header */}
       <header style={{ position: 'fixed', top: 0, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', padding: isMobile ? '8px 16px 12px 16px' : '8px 60px 16px 60px', background: '#ffffff', zIndex: 1000, flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 0 }}>
-        <Link href="/" style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
+        <Link href={`/${country}`} style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
           estudio malva<span style={{ color: 'var(--clay)', fontSize: '1.3em' }}>.</span>
         </Link>
         <nav style={{ display: 'flex', gap: isMobile ? 16 : 50, alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end', width: isMobile ? '100%' : 'auto' }}>
-          <Link href="/collections" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Collections
+          <Link href={`/${country}/collections`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.collections}
           </Link>
-          <Link href="/thejournal" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Journal
+          <Link href={`/${country}/thejournal`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.journal}
           </Link>
-          <Link href="/contact" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Contact
+          <Link href={`/${country}/contact`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.contact}
           </Link>
         </nav>
       </header>
@@ -78,10 +81,10 @@ export default function Journal() {
         <div style={{ flex: 1, padding: isMobile ? '30px 16px' : '60px 60px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#ffffff' }}>
           <div style={{ maxWidth: 600 }}>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 16, lineHeight: 1.85, color: 'var(--ink)', margin: '0 0 16px 0' }}>
-              Founded by Mora and Sofia, two Argentinian creatives building a direct bridge between Buenos Aires and Los Angeles, we work closely with independent makers to uncover exceptional materials, traditional techniques, and timeless forms.
+              {t.journal.founded}
             </p>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 16, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
-              The result is a curated collection of pieces that honor their origins while feeling at home in contemporary spaces.
+              {t.journal.result}
             </p>
           </div>
         </div>
@@ -90,7 +93,7 @@ export default function Journal() {
         <div data-scroll-animate style={{ flex: 1, overflow: 'hidden', background: '#f5f5f5', height: isMobile ? 300 : 'auto', '--delay': '0s' } as React.CSSProperties}>
           <img
             src="/journal-hero.jpg"
-            alt="Studio workspace"
+            alt={t.journal.alt.studio}
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -105,7 +108,7 @@ export default function Journal() {
             <div data-scroll-animate style={{ '--delay': '0s', aspectRatio: isMobile ? '1' : '17 / 24', height: isMobile ? 300 : 500, flexShrink: 0, width: isMobile ? '100%' : 'auto' } as React.CSSProperties}>
               <img
                 src="/journal-artisan-1.jpg"
-                alt="Artisan at loom"
+                alt={t.journal.alt.loom}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
             </div>
@@ -116,7 +119,7 @@ export default function Journal() {
             {/* Text */}
             <div style={{ width: isMobile ? '100%' : '50%', marginTop: isMobile ? 0 : 250, paddingLeft: isMobile ? 0 : 60 }}>
               <p style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 16, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
-                By creating direct opportunities for artisans and bringing their work to new audiences, we help strengthen the local economies that sustain these practices. These techniques are part of Argentina's living cultural story, and sharing them beyond their place of origin allows that knowledge to remain visible, valued, and in motion.
+                {t.journal.impact}
               </p>
             </div>
           </div>
@@ -127,7 +130,7 @@ export default function Journal() {
             <div data-scroll-animate style={{ flex: isMobile ? undefined : 2, width: isMobile ? '100%' : 'auto', '--delay': '0.1s' } as React.CSSProperties}>
               <img
                 src="/journal-artisan-3.jpg"
-                alt="Artisan work"
+                alt={t.journal.alt.work}
                 style={{ width: '100%', height: isMobile ? 300 : 500, objectFit: 'cover', display: 'block' }}
               />
             </div>
@@ -136,7 +139,7 @@ export default function Journal() {
             <div data-scroll-animate style={{ flex: isMobile ? undefined : 1, width: isMobile ? '100%' : 'auto', '--delay': '0.2s' } as React.CSSProperties}>
               <img
                 src="/journal-artisan-2.jpg"
-                alt="Dyed fibers"
+                alt={t.journal.alt.fibers}
                 style={{ width: '100%', height: isMobile ? 300 : 500, objectFit: 'cover', display: 'block' }}
               />
             </div>
@@ -149,7 +152,7 @@ export default function Journal() {
         <div style={{ maxWidth: 1400, margin: '0 auto', display: isMobile ? 'flex' : 'grid', gridTemplateColumns: isMobile ? undefined : '1fr 1fr 1fr', gap: isMobile ? 20 : 60, marginBottom: 40, flexDirection: isMobile ? 'column' : undefined, textAlign: isMobile ? 'center' : undefined, alignItems: isMobile ? 'center' : undefined }}>
           {/* Left Column - Contact */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: 8 }}>Email</p>
+            <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: 8 }}>{t.footer.email}</p>
             <a href="mailto:sales@estudiomalva.com" style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1.85 }}>
               sales@estudiomalva.com
             </a>
@@ -158,7 +161,7 @@ export default function Journal() {
           {/* Middle Column - Location */}
           <div style={{ display: 'flex', justifyContent: isMobile ? 'center' : 'center', alignItems: 'flex-start' }}>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center' }}>
-              Made in Argentina
+              {t.footer.madeIn}
             </p>
           </div>
 
@@ -173,7 +176,7 @@ export default function Journal() {
         {/* Bottom Copyright */}
         <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 12, textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)', margin: 0, opacity: 0.7 }}>
-            © 2026 estudio malva. All rights reserved.
+            {t.footer.rights}
           </p>
         </div>
       </footer>

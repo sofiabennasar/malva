@@ -4,6 +4,7 @@ import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import { isMarket, markets } from "@/lib/markets";
 import { getCollectionsForMarket } from "@/lib/collections";
+import { getDictionary } from "@/lib/i18n";
 
 // Lists the country's collections: a cover image and name for each, linking
 // to the collection. Collections without products are left out.
@@ -12,6 +13,7 @@ export default async function CollectionsPage({ params }: PageProps<'/[country]/
   if (!isMarket(country)) notFound();
   const language = markets[country].language;
   const collections = getCollectionsForMarket(country);
+  const t = getDictionary(country);
 
   return (
     <div style={{ background: '#ffffff', minHeight: '100vh' }}>
@@ -38,7 +40,7 @@ export default async function CollectionsPage({ params }: PageProps<'/[country]/
       <section className="collections-intro">
         <div style={{ maxWidth: 1400, margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 40, fontWeight: 300, color: 'var(--ink)', lineHeight: 1.2, margin: 0, letterSpacing: '0.02em' }}>
-            COLLECTIONS
+            {t.collections.title}
           </h1>
         </div>
       </section>

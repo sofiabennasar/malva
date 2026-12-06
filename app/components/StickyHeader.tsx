@@ -1,15 +1,17 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-
-const links = [
-  ['/', 'Home'],
-  ['/products', 'Products'],
-  ['/thejournal', 'The Journal'],
-  ['/contact', 'Contact'],
-];
+import { useCountry, useDictionary } from './useDictionary';
 
 export default function StickyHeader() {
+  const country = useCountry();
+  const t = useDictionary();
+  const links = [
+    [`/${country}`, t.nav.home],
+    [`/${country}/collections`, t.nav.collections],
+    [`/${country}/thejournal`, t.nav.theJournal],
+    [`/${country}/contact`, t.nav.contact],
+  ];
   const [visible, setVisible] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -30,12 +32,12 @@ export default function StickyHeader() {
         transform: visible ? 'translateY(0)' : 'translateY(-100%)',
         transition: 'transform 0.35s ease',
       }}>
-        <Link href="/" style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 300, fontSize: 22, letterSpacing: '0.02em', color: 'var(--ink)', lineHeight: 1 }}>
+        <Link href={`/${country}`} style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 300, fontSize: 22, letterSpacing: '0.02em', color: 'var(--ink)', lineHeight: 1 }}>
           estudio malva<span style={{ color: 'var(--clay)', fontSize: '1.4em', lineHeight: 1 }}>.</span>
         </Link>
         <button
           onClick={() => setMenuOpen(true)}
-          aria-label="Open menu"
+          aria-label={t.nav.openMenu}
           style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--clay)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
         />
       </header>
@@ -52,12 +54,12 @@ export default function StickyHeader() {
       }}>
         {/* Menu header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 72 }}>
-          <Link href="/" onClick={() => setMenuOpen(false)} style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 300, fontSize: 22, color: 'var(--linen)', letterSpacing: '0.02em', lineHeight: 1 }}>
+          <Link href={`/${country}`} onClick={() => setMenuOpen(false)} style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 300, fontSize: 22, color: 'var(--linen)', letterSpacing: '0.02em', lineHeight: 1 }}>
             estudio malva<span style={{ color: 'var(--clay)', fontSize: '1.4em', lineHeight: 1 }}>.</span>
           </Link>
           <button
             onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
+            aria-label={t.nav.closeMenu}
             style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--clay)', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
           />
         </div>
@@ -77,7 +79,7 @@ export default function StickyHeader() {
         </nav>
 
         <span style={{ marginTop: 'auto', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(247,244,238,0.3)' }}>
-          Made in Argentina
+          {t.footer.madeIn}
         </span>
       </div>
     </>

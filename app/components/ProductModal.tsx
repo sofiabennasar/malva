@@ -3,11 +3,13 @@
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import type { Product } from "@/lib/catalogue";
+import { useDictionary } from "./useDictionary";
 
 // Product details shown over a collection page. Closes on the ✕ button,
 // a click outside, or Escape.
 export default function ProductModal({ product, isMobile, onClose }: { product: Product; isMobile: boolean; onClose: () => void }) {
   const { country } = useParams<{ country: string }>();
+  const t = useDictionary();
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -40,7 +42,7 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
             justifyContent: 'center',
             zIndex: 2001,
           }}
-          aria-label="Close modal"
+          aria-label={t.product.close}
         >
           ✕
         </button>
@@ -64,17 +66,17 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
               <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 40 : 24, marginTop: isMobile ? 80 : 32 }}>
                 <div>
                   <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: isMobile ? '0' : '24px 0 0 0', cursor: 'pointer', textDecoration: 'underline', textTransform: 'uppercase', letterSpacing: '0.02em' }} onClick={() => window.location.href = `/${country}/contact?product=${encodeURIComponent(product.name)}`}>
-                    [Inquire]
+                    {t.product.inquire}
                   </p>
                 </div>
 
                 <div>
-                  <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, letterSpacing: '0.02em' }}>Material</p>
+                  <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, letterSpacing: '0.02em' }}>{t.product.material}</p>
                   <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: '8px 0 0 0', lineHeight: 1.6 }}>{product.material}</p>
                 </div>
 
                 <div>
-                  <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, letterSpacing: '0.02em' }}>Size</p>
+                  <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, letterSpacing: '0.02em' }}>{t.product.size}</p>
                   <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: '8px 0 0 0', lineHeight: 1.6 }}>{product.size}</p>
                 </div>
 
@@ -83,14 +85,14 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
                 </div>
 
                 <div>
-                  <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, textTransform: 'capitalize', letterSpacing: '0.02em' }}>Made by {product.madeBy}</p>
+                  <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, textTransform: 'capitalize', letterSpacing: '0.02em' }}>{t.product.madeBy} {product.madeBy}</p>
                   <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: '4px 0 0 0', lineHeight: 1.6 }}>{product.madeIn}</p>
                 </div>
 
                 {isMobile && (
                   <div>
                     <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, letterSpacing: '0.02em' }}>
-                      Care & Maintenance
+                      {t.product.care}
                     </p>
                     <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: '8px 0 0 0', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                       {product.care}
@@ -111,7 +113,7 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
               {/* Right Column - Care Instructions */}
               <div style={{ flex: 0.9, display: 'flex', flexDirection: 'column', minWidth: 0, marginTop: 60 }}>
                   <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: 0, letterSpacing: '0.02em' }}>
-                    Care & Maintenance
+                    {t.product.care}
                   </p>
                   <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, fontWeight: 400, color: 'var(--ink)', margin: '8px 0 0 0', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
                     {product.care}

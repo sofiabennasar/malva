@@ -1,9 +1,11 @@
 'use client';
 
 import { useIsMobile } from "./useIsMobile";
+import { useDictionary } from "./useDictionary";
 
 export default function SiteFooter() {
   const isMobile = useIsMobile();
+  const t = useDictionary();
 
   return (
     <footer style={{ background: '#ffffff', padding: isMobile ? '40px 16px 20px 16px' : '150px 60px 30px 60px' }}>
@@ -23,7 +25,7 @@ export default function SiteFooter() {
           {/* Middle Column - Made in Argentina */}
           <div style={{ display: 'flex', justifyContent: isMobile ? 'center' : 'center', alignItems: 'flex-start' }}>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center' }}>
-              Made in Argentina
+              {t.footer.madeIn}
             </p>
           </div>
 
@@ -39,7 +41,7 @@ export default function SiteFooter() {
         {/* Bottom Copyright */}
         <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 12, textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)', margin: 0, opacity: 0.7 }}>
-            © 2026 estudio malva. All rights reserved.
+            {t.footer.rights}
           </p>
         </div>
       </div>

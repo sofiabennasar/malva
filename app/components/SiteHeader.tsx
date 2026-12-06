@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useIsMobile } from "./useIsMobile";
+import { useDictionary } from "./useDictionary";
 
 export default function SiteHeader() {
   const isMobile = useIsMobile();
+  const t = useDictionary();
   const { country } = useParams<{ country: string }>();
 
   return (
@@ -15,13 +17,13 @@ export default function SiteHeader() {
       </Link>
       <nav style={{ display: 'flex', gap: isMobile ? 16 : 50, alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end', width: isMobile ? '100%' : 'auto' }}>
         <Link href={`/${country}/collections`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-          Collections
+          {t.nav.collections}
         </Link>
         <Link href={`/${country}/thejournal`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-          Journal
+          {t.nav.journal}
         </Link>
         <Link href={`/${country}/contact`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-          Contact
+          {t.nav.contact}
         </Link>
       </nav>
     </header>

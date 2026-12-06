@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { useCountry, useDictionary } from "@/app/components/useDictionary";
 
 const imgFill: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' };
 
 export default function Home() {
+  const country = useCountry();
+  const t = useDictionary();
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [showNewsletter, setShowNewsletter] = useState(false);
@@ -41,7 +44,7 @@ export default function Home() {
       setNewsletterForm({ name: '', email: '' });
     } catch (error) {
       console.error('Error saving newsletter signup:', error);
-      alert('Failed to save signup. Please try again.');
+      alert(t.newsletter.error);
     }
   };
 
@@ -85,18 +88,18 @@ export default function Home() {
       `}</style>
       {/* ── Header ──────────────────────────────────────── */}
       <header style={{ position: 'fixed', top: 0, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', padding: isMobile ? '8px 20px 12px 20px' : '8px 60px 16px 60px', background: '#ffffff', zIndex: 1000, flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 0 }}>
-        <Link href="/" style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
+        <Link href={`/${country}`} style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
           estudio malva<span style={{ color: 'var(--clay)', fontSize: '1.3em' }}>.</span>
         </Link>
         <nav style={{ display: 'flex', gap: isMobile ? 16 : 50, alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end', width: isMobile ? '100%' : 'auto' }}>
-          <Link href="/collections" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Collections
+          <Link href={`/${country}/collections`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.collections}
           </Link>
-          <Link href="/thejournal" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Journal
+          <Link href={`/${country}/thejournal`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.journal}
           </Link>
-          <Link href="/contact" style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
-            Contact
+          <Link href={`/${country}/contact`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+            {t.nav.contact}
           </Link>
         </nav>
       </header>
@@ -106,11 +109,11 @@ export default function Home() {
         <div style={{ display: 'flex', gap: isMobile ? 30 : 80, alignItems: 'flex-end', flexDirection: isMobile ? 'column' : 'row', maxWidth: 1400, margin: '0 auto' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 15, lineHeight: 1.85, color: 'var(--ink)', marginBottom: 0, margin: 0 }}>
-              We source singular, handmade objects directly from artisan communities across Argentina. Each piece is selected for its origin, materiality, and craftsmanship, creating thoughtful collections with transparent sourcing and cultural integrity.
+              {t.home.intro}
             </p>
           </div>
           <div style={{ width: isMobile ? '100%' : 885, height: isMobile ? 300 : 662, overflow: 'hidden', flexShrink: 0, aspectRatio: '4/3' }} data-scroll-animate>
-            <img src="/hero-1.jpg" alt="Featured textiles" style={imgFill} />
+            <img src="/hero-1.jpg" alt={t.home.alt.featured} style={imgFill} />
           </div>
         </div>
       </section>
@@ -123,55 +126,55 @@ export default function Home() {
             {/* Column 1 - LEFT */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 40, marginTop: isMobile ? 0 : 110, gridColumn: isMobile ? undefined : 1, gridRow: isMobile ? undefined : 2 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 20 : 110 }}>
-                <Link href="/collections" style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center', textDecoration: 'none' }}>
-                  [SEE COLLECTION]
+                <Link href={`/${country}/collections`} style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center', textDecoration: 'none' }}>
+                  {t.home.seeCollection}
                 </Link>
                 <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd' }} data-scroll-animate>
-                  <img src="/1-1.jpg" alt="Collection" style={imgFill} />
+                  <img src="/1-1.jpg" alt={t.home.alt.collection} style={imgFill} />
                 </div>
               </div>
               <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, marginTop: isMobile ? 20 : 107, textAlign: 'center' }}>
-                Raw textures. Modern spaces.
+                {t.home.rawTitle}
               </p>
               <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd', marginTop: isMobile ? 20 : 107 }}>
-                <img src="/1-2.jpg" alt="Raw textures" style={imgFill} />
+                <img src="/1-2.jpg" alt={t.home.alt.rawTextures} style={imgFill} />
               </div>
               <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, marginTop: isMobile ? 20 : 190 }}>
-                Discover a new generation of artisans transforming recycled plastic through time-honored techniques and redefining the possibilities of traditional design.
+                {t.home.rawText}
               </p>
             </div>
 
             {/* Column 2 - MIDDLE */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 40, marginTop: isMobile ? 0 : 0, gridColumn: isMobile ? undefined : 2, gridRow: isMobile ? undefined : 2 }}>
               <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, marginTop: isMobile ? 0 : 200 }}>
-                Our first editions are currently in development. We are exploring the structural qualities of native fibers, clay, and traditional craft, refining each collection for contemporary environments.
+                {t.home.firstEditions}
               </p>
               <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd', marginTop: isMobile ? 20 : 110 }}>
-                <img src="/2-1.jpg" alt="First editions" style={imgFill} />
+                <img src="/2-1.jpg" alt={t.home.alt.firstEditions} style={imgFill} />
               </div>
               <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd', marginTop: isMobile ? 20 : 150 }}>
-                <img src="/2-2.jpg" alt="Craft collection" style={imgFill} />
+                <img src="/2-2.jpg" alt={t.home.alt.craftCollection} style={imgFill} />
               </div>
               <button onClick={() => setShowNewsletter(true)} style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, marginTop: isMobile ? 20 : 135, textAlign: 'center', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-                [COMING SOON]
+                {t.home.comingSoon}
               </button>
             </div>
 
             {/* Column 3 - RIGHT */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 40, marginTop: isMobile ? 0 : 0, gridColumn: isMobile ? undefined : 3, gridRow: isMobile ? undefined : 2 }}>
               <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd' }}>
-                <img src="/3-1.jpg" alt="Column 3 image 1" style={imgFill} />
+                <img src="/3-1.jpg" alt={t.home.alt.column1} style={imgFill} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 20 : 133, marginTop: isMobile ? 0 : 132 }}>
-                <Link href="/thejournal" style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center', textDecoration: 'none' }}>
-                  [THE JOURNAL]
+                <Link href={`/${country}/thejournal`} style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center', textDecoration: 'none' }}>
+                  {t.home.theJournal}
                 </Link>
                 <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd' }} data-scroll-animate>
-                  <img src="/3-2.jpg" alt="Journal" style={imgFill} />
+                  <img src="/3-2.jpg" alt={t.home.alt.journal} style={imgFill} />
                 </div>
               </div>
               <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: 565, overflow: 'hidden', flexShrink: 0, background: '#ddd', marginTop: isMobile ? 20 : 75 }}>
-                <img src="/3-3.jpg" alt="Column 3 image 3" style={imgFill} />
+                <img src="/3-3.jpg" alt={t.home.alt.column3} style={imgFill} />
               </div>
             </div>
 
@@ -187,14 +190,14 @@ export default function Home() {
             {/* Column 1 - Direct Alliance */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
               <div style={{ width: '100%', maxWidth: isMobile ? '100%' : 380, height: isMobile ? 250 : 565, overflow: 'hidden', flexShrink: 0, background: '#ddd' }}>
-                <img src="/v-1.jpg" alt="Direct Alliance" style={imgFill} />
+                <img src="/v-1.jpg" alt={t.home.directTitle} style={imgFill} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <h3 style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, fontWeight: 400 }}>
-                  Direct Alliance
+                  {t.home.directTitle}
                 </h3>
                 <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
-                  We work directly with the artisans, workshops, and families behind every object, creating transparent relationships beyond traditional supply chains.
+                  {t.home.directText}
                 </p>
               </div>
             </div>
@@ -202,14 +205,14 @@ export default function Home() {
             {/* Column 2 - Fair Exchange */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
               <div style={{ width: '100%', height: isMobile ? 250 : 565, overflow: 'hidden', flexShrink: 0, background: '#ddd' }} data-scroll-animate>
-                <img src="/v-2.jpg" alt="Fair Exchange" style={imgFill} />
+                <img src="/v-2.jpg" alt={t.home.fairTitle} style={imgFill} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <h3 style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, fontWeight: 400 }}>
-                  Fair Exchange
+                  {t.home.fairTitle}
                 </h3>
                 <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
-                  Makers set the value of their own work, ensuring direct and equitable compensation that honors their skill, time, and craftsmanship.
+                  {t.home.fairText}
                 </p>
               </div>
             </div>
@@ -217,14 +220,14 @@ export default function Home() {
             {/* Column 3 - Living Craft */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
               <div style={{ width: '100%', height: isMobile ? 250 : 565, overflow: 'hidden', flexShrink: 0, background: '#ddd' }} data-scroll-animate>
-                <img src="/v-3.jpg" alt="Living Craft" style={imgFill} />
+                <img src="/v-3.jpg" alt={t.home.livingTitle} style={imgFill} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <h3 style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, fontWeight: 400 }}>
-                  Living Craft
+                  {t.home.livingTitle}
                 </h3>
                 <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
-                  We support techniques and knowledge at risk of disappearing, bringing traditional craft into contemporary spaces so it can continue to evolve and remain part of everyday life.
+                  {t.home.livingText}
                 </p>
               </div>
             </div>
@@ -251,7 +254,7 @@ export default function Home() {
             {/* Middle Column - Made in Argentina */}
             <div style={{ display: 'flex', justifyContent: isMobile ? 'center' : 'center', alignItems: 'flex-start' }}>
               <p style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 13 : 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0, textAlign: 'center' }}>
-                Made in Argentina
+                {t.footer.madeIn}
               </p>
             </div>
 
@@ -267,7 +270,7 @@ export default function Home() {
           {/* Bottom Copyright */}
           <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 12, textAlign: 'center' }}>
             <p style={{ fontFamily: 'var(--font-archivo)', fontSize: 13, color: 'var(--ink)', margin: 0, opacity: 0.7 }}>
-              © 2026 estudio malva. All rights reserved.
+              {t.footer.rights}
             </p>
           </div>
         </div>
@@ -281,11 +284,11 @@ export default function Home() {
               ×
             </button>
             <h2 style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 32, fontWeight: 300, color: 'var(--ink)', margin: '0 0 30px 0', letterSpacing: '0.02em' }}>
-              Be the first to know!
+              {t.newsletter.title}
             </h2>
             <form onSubmit={handleNewsletterSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>Name</label>
+                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>{t.newsletter.name}</label>
                 <input
                   type="text"
                   required
@@ -295,7 +298,7 @@ export default function Home() {
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>Email</label>
+                <label style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, color: '#666', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>{t.newsletter.email}</label>
                 <input
                   type="email"
                   required
@@ -308,7 +311,7 @@ export default function Home() {
                 type="submit"
                 style={{ fontFamily: 'var(--font-archivo)', fontSize: 12, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '12px 24px', background: 'var(--ink)', color: '#ffffff', border: 'none', cursor: 'pointer', alignSelf: 'flex-start' }}
               >
-                Subscribe
+                {t.newsletter.subscribe}
               </button>
             </form>
           </div>

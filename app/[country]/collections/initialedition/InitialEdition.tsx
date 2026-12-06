@@ -5,7 +5,9 @@ import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import ProductModal from "@/app/components/ProductModal";
 import { useIsMobile } from "@/app/components/useIsMobile";
-import { catalogue as products, type Product } from "@/lib/catalogue";
+import { catalogue, localizeProduct, type Product } from "@/lib/catalogue";
+import { markets } from "@/lib/markets";
+import { useCountry, useDictionary } from "@/app/components/useDictionary";
 
 const imgFill: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' };
 
@@ -13,6 +15,9 @@ const imgFill: React.CSSProperties = { width: '100%', height: '100%', objectFit:
 export default function InitialEdition() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const isMobile = useIsMobile();
+  const country = useCountry();
+  const t = useDictionary();
+  const products = catalogue.map((p) => localizeProduct(p, markets[country].language));
 
   useEffect(() => {
     const images = document.querySelectorAll('[data-scroll-animate]');
@@ -85,10 +90,10 @@ export default function InitialEdition() {
       <section style={{ background: '#ffffff', padding: isMobile ? '20px 16px' : '60px 60px', marginTop: isMobile ? 100 : 50 }}>
         <div style={{ marginLeft: isMobile ? 0 : '33.33%', maxWidth: '100%', paddingRight: isMobile ? 0 : 0, textAlign: isMobile ? 'center' : 'left' }}>
           <h1 style={{ fontFamily: 'var(--font-dm-sans)', fontSize: isMobile ? 32 : 40, fontWeight: 300, color: 'var(--ink)', lineHeight: 1.2, margin: '0 0 16px 0', letterSpacing: '0.02em' }}>
-            INITIAL EDITION
+            {t.initialEdition.title}
           </h1>
           <p style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
-            A collection of one-of-a-kind samples developed to explore the materials, techniques, and creative possibilities of the artisans we work with. Together, these pieces mark the beginning of the collections to come.
+            {t.initialEdition.intro}
           </p>
         </div>
       </section>

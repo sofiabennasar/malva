@@ -1,4 +1,6 @@
 import type { CollectionId } from './collections';
+import type { Language } from './markets';
+import { productTextEs, type ProductText } from './catalogue.es';
 
 // Every product on the site. Order matters: the Initial Editions page lays
 // products out by their position in this list.
@@ -52,4 +54,11 @@ export function getProductsInCollection(collection: CollectionId): Product[] {
 
 export function getProduct(slug: string): Product | undefined {
   return catalogue.find((p) => p.slug === slug);
+}
+
+const productText: Record<Language, Record<string, ProductText>> = { en: {}, es: productTextEs };
+
+// A product with its text in the given language, falling back to English.
+export function localizeProduct(product: Product, language: Language): Product {
+  return { ...product, ...productText[language][product.slug] };
 }
