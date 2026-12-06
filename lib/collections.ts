@@ -7,7 +7,7 @@ import { catalogue } from './catalogue';
 export const collections = [
   {
     id: 'initialedition',
-    name: { en: 'Initial Editions', es: 'Ediciones Iniciales' },
+    name: { en: 'Initial Edition', es: 'Edición Inicial' },
     markets: ['us'],
     cover: '/c-1-1.jpg',
   },

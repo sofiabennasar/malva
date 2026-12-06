@@ -1,0 +1,29 @@
+'use client';
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useIsMobile } from "./useIsMobile";
+
+export default function SiteHeader() {
+  const isMobile = useIsMobile();
+  const { country } = useParams<{ country: string }>();
+
+  return (
+    <header style={{ position: 'fixed', top: 0, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', padding: isMobile ? '8px 16px 12px 16px' : '8px 60px 16px 60px', background: '#ffffff', zIndex: 1000, flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 0 }}>
+      <Link href={`/${country}`} style={{ width: isMobile ? '100%' : 508, fontFamily: 'var(--font-fraunces)', fontSize: isMobile ? 24 : 40, fontWeight: 300, color: 'var(--ink)', letterSpacing: '0.02em', whiteSpace: 'nowrap', lineHeight: 1, display: 'flex', alignItems: 'flex-end', justifyContent: isMobile ? 'center' : 'flex-start', textDecoration: 'none' }}>
+        estudio malva<span style={{ color: 'var(--clay)', fontSize: '1.3em' }}>.</span>
+      </Link>
+      <nav style={{ display: 'flex', gap: isMobile ? 16 : 50, alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end', width: isMobile ? '100%' : 'auto' }}>
+        <Link href={`/${country}/collections`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+          Collections
+        </Link>
+        <Link href={`/${country}/thejournal`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+          Journal
+        </Link>
+        <Link href={`/${country}/contact`} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 18, fontWeight: 400, color: 'var(--ink)', textDecoration: 'none', lineHeight: 1 }}>
+          Contact
+        </Link>
+      </nav>
+    </header>
+  );
+}
