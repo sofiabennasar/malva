@@ -6,7 +6,7 @@ import { catalogue } from './catalogue';
 // Spanish names are drafts, to be reviewed with the rest of the Spanish copy.
 export const collections = [
   {
-    id: 'initial-editions',
+    id: 'initialedition',
     name: { en: 'Initial Editions', es: 'Ediciones Iniciales' },
     markets: ['us'],
     cover: '/c-1-1.jpg',
