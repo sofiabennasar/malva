@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCountry, useDictionary } from './useDictionary';
 import CountrySwitch from './CountrySwitch';
+import { useIsMobile } from './useIsMobile';
 
 export default function StickyHeader() {
   const country = useCountry();
   const t = useDictionary();
+  const isMobile = useIsMobile();
   const links = [
     [`/${country}`, t.nav.home],
     [`/${country}/collections`, t.nav.collections],
@@ -26,8 +28,8 @@ export default function StickyHeader() {
     <>
       {/* Sticky header */}
       <header style={{
-        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-        background: 'var(--linen)', padding: '18px 48px',
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1100, // above the page header (1000)
+        background: 'var(--linen)', padding: isMobile ? '18px 16px' : '18px 48px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         borderBottom: '1px solid var(--bone)',
         transform: visible ? 'translateY(0)' : 'translateY(-100%)',
@@ -45,10 +47,10 @@ export default function StickyHeader() {
 
       {/* Fullscreen menu overlay */}
       <div style={{
-        position: 'fixed', top: 0, left: 0, right: 0, height: '50vh', zIndex: 200,
+        position: 'fixed', top: 0, left: 0, right: 0, height: '50vh', zIndex: 1200,
         background: 'var(--ink)',
         display: 'flex', flexDirection: 'column',
-        padding: '28px 48px 40px',
+        padding: isMobile ? '28px 16px 40px' : '28px 48px 40px',
         opacity: menuOpen ? 1 : 0,
         pointerEvents: menuOpen ? 'all' : 'none',
         transition: 'opacity 0.3s ease',
