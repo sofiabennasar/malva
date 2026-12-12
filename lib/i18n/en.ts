@@ -9,6 +9,10 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
+  // Search results and link previews.
+  meta: {
+    description: 'Singular, handmade objects sourced directly from artisan communities across Argentina.',
+  },
   footer: {
     email: 'Email',
     madeIn: 'Made in Argentina',

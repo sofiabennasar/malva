@@ -12,6 +12,10 @@ export const es: Dictionary = {
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
   },
+  // Search results and link previews.
+  meta: {
+    description: 'Seleccionamos objetos únicos, hechos a mano, directamente de comunidades artesanas de toda la Argentina.',
+  },
   footer: {
     email: 'Email',
     madeIn: 'Hecho en Argentina',

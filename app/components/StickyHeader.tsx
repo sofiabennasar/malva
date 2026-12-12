@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCountry, useDictionary } from './useDictionary';
+import CountrySwitch from './CountrySwitch';
 
 export default function StickyHeader() {
   const country = useCountry();
@@ -78,9 +79,12 @@ export default function StickyHeader() {
           ))}
         </nav>
 
-        <span style={{ marginTop: 'auto', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(247,244,238,0.3)' }}>
-          {t.footer.madeIn}
-        </span>
+        <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(247,244,238,0.3)' }}>
+            {t.footer.madeIn}
+          </span>
+          <CountrySwitch color="var(--linen)" fontSize={14} />
+        </div>
       </div>
     </>
   );

@@ -1,11 +1,14 @@
 import { notFound } from "next/navigation";
 import StickyHeader from "../components/StickyHeader";
 import { fontVariables } from "@/lib/fonts";
-import { bodyStyle, siteMetadata } from "@/lib/site";
+import { bodyStyle, countryMetadata } from "@/lib/site";
 import { isMarket, marketIds, markets } from "@/lib/markets";
 import "../globals.css";
 
-export const metadata = siteMetadata;
+export async function generateMetadata({ params }: LayoutProps<'/[country]'>) {
+  const { country } = await params;
+  return isMarket(country) ? countryMetadata(country) : {};
+}
 
 // Only /us and /ar exist; any other first segment is a 404.
 export const dynamicParams = false;

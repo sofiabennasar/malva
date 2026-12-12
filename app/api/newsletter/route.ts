@@ -1,6 +1,8 @@
+import { isMarket, markets } from '@/lib/markets';
+
 export async function POST(request: Request) {
   try {
-    const { name, email } = await request.json();
+    const { name, email, country } = await request.json();
 
     if (!name || !email) {
       return Response.json(
@@ -25,6 +27,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         name,
         email,
+        country: isMarket(country) ? markets[country].name : 'Unknown',
         signup_date: new Date().toISOString(),
       }),
     });

@@ -5,6 +5,12 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { isMarket, markets } from "@/lib/markets";
 import { getCollectionsForMarket } from "@/lib/collections";
 import { getDictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/site";
+
+export async function generateMetadata({ params }: PageProps<'/[country]/collections'>) {
+  const { country } = await params;
+  return isMarket(country) ? pageMetadata(country, "/collections", getDictionary(country).nav.collections) : {};
+}
 
 // Lists the country's collections: a cover image and name for each, linking
 // to the collection. Collections without products are left out.
