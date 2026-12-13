@@ -12,6 +12,10 @@ const careLlama =
 const careChaguar =
   'Usá un paño suave y seco o un cepillo limpio de cerdas suaves para quitar el polvo de la superficie. Trabajá con suavidad sobre el tejido, sin tirar ni estirar las fibras. Evitá lavar, remojar o aplicar productos de limpieza líquidos. El chaguar suele teñirse con pigmentos vegetales naturales, que pueden cambiar o desteñir con el agua. Mantenelo lejos del sol directo prolongado, que con el tiempo puede decolorar las fibras y los pigmentos. Evitá los lugares húmedos y los cambios bruscos de temperatura o humedad, que pueden debilitar o deformar las fibras vegetales.\nSi la pieza se moja, absorbé con suavidad el exceso de humedad con un paño limpio. Dale forma si hace falta y dejala secar por completo a la sombra, en un lugar bien ventilado. No uses calor directo.';
 
+// Extra care note that the English text of some scarves carries.
+const careDelicate =
+  'En las piezas que incorporan plástico reciclado o seda, evitá la fricción, los objetos filosos y las superficies ásperas que puedan enganchar o tirar del tejido. Mantenelas lejos del calor directo: las temperaturas altas pueden deformar el plástico reciclado y debilitar las fibras de seda. No planchar, no usar vapor ni colgar por períodos prolongados.';
+
 export const productTextEs: Record<string, ProductText> = {
   'throw-001': {
     name: 'MANTA 001',
@@ -33,5 +37,26 @@ export const productTextEs: Record<string, ProductText> = {
     size: '70 x 219 cm',
     description: 'Una manta liviana definida por su tejido estructural y su materialidad cruda. Tejida a mano en telares manuales de tensión con fibra de llama sin teñir, su paleta proviene por completo de la variación natural del color de la fibra, sin tintes sintéticos ni tratamientos químicos.',
     care: careLlama,
+  },
+  'scarf-001': {
+    name: 'BUFANDA 001',
+    material: 'Fibra de llama',
+    size: '41–46 x 200 cm',
+    description: 'Una bufanda liviana, tejida a mano en telares manuales de tensión con fibra de llama sin teñir. Tonos marrón cálido, marfil y carbón profundo forman una composición gráfica en bloques de color, terminada con flecos en contraste. La paleta proviene por completo de la variación natural del color de la fibra, sin tintes sintéticos ni tratamientos químicos.',
+    care: `${careLlama} ${careDelicate}`,
+  },
+  'scarf-002': {
+    name: 'BUFANDA 002',
+    material: 'Fibra de llama y bambú',
+    size: '41–46 x 200 cm',
+    description: 'Una bufanda liviana, tejida a mano en telares manuales de tensión con fibra de llama marfil sin teñir y sutiles detalles de bambú integrados en el tejido. Su superficie en tonos marfil se acentúa con variaciones cálidas y termina en flecos, con una caída suave y una textura delicada.',
+    care: careLlama,
+  },
+  'scarf-003': {
+    name: 'BUFANDA 003',
+    material: 'Fibra de llama y lana de oveja',
+    size: '41–46 x 200 cm',
+    description: 'Una bufanda tejida a mano en telares manuales de tensión con una mezcla de fibra de llama y lana de oveja sin teñir. Su paleta de marrón profundo y negro proviene por completo de la variación natural del color de las fibras, sin tintes sintéticos ni tratamientos químicos.',
+    care: `${careLlama} ${careDelicate}`,
   },
 };
