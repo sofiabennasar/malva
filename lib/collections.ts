@@ -21,7 +21,7 @@ export const collections = [
     id: 'chaguar',
     name: { en: 'Chaguar', es: 'Chaguar' },
     markets: ['us', 'ar'],
-    cover: undefined,
+    cover: '/cover-chaguar.jpg',
   },
   {
     id: 'throws',
