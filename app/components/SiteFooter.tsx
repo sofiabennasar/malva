@@ -3,13 +3,14 @@
 import { useIsMobile } from "./useIsMobile";
 import { useDictionary } from "./useDictionary";
 
-export default function SiteFooter() {
+// fullWidth: span the page like the collection grids; otherwise capped at 1400px.
+export default function SiteFooter({ fullWidth = false }: { fullWidth?: boolean }) {
   const isMobile = useIsMobile();
   const t = useDictionary();
 
   return (
     <footer style={{ background: '#ffffff', padding: isMobile ? '40px 16px 20px 16px' : '150px 60px 30px 60px' }}>
-      <div style={{ maxWidth: 1400, margin: '0 auto' }}>
+      <div style={{ maxWidth: fullWidth ? undefined : 1400, margin: '0 auto' }}>
         {/* Three-Column Layout */}
         <div style={{ display: isMobile ? 'flex' : 'grid', gridTemplateColumns: isMobile ? undefined : 'repeat(3, 1fr)', gap: isMobile ? 20 : 40, marginBottom: 20, flexDirection: isMobile ? 'column' : undefined, alignItems: isMobile ? 'center' : undefined, textAlign: isMobile ? 'center' : undefined }}>
 

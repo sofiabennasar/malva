@@ -63,7 +63,7 @@ export default function CollectionGrid({ title, products }: { title: string; pro
         <ProductModal product={selectedProduct} isMobile={isMobile} onClose={() => setSelectedProduct(null)} />
       )}
 
-      <SiteFooter />
+      <SiteFooter fullWidth />
     </div>
   );
 }
