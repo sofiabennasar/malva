@@ -41,12 +41,13 @@ export default function CollectionGrid({ title, products }: { title: string; pro
       </section>
 
       <section style={{ background: '#ffffff', padding: isMobile ? '20px 16px' : '40px 60px' }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: isMobile ? 12 : 20 }}>
+        {/* Three products per row on desktop, one on phones. */}
+        <div style={{ maxWidth: 1400, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? 12 : 20 }}>
           {products.map((p) => (
             <div
               key={p.id}
               className="product-item"
-              style={{ width: isMobile ? '100%' : 330, height: isMobile ? 'auto' : 428, overflow: 'hidden', background: '#ddd', cursor: 'pointer' }}
+              style={{ aspectRatio: '330 / 428', overflow: 'hidden', background: '#ddd', cursor: 'pointer' }}
               onClick={() => setSelectedProduct(p)}
             >
               <img src={p.image} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
