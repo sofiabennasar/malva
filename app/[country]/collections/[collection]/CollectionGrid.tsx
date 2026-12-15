@@ -33,7 +33,7 @@ export default function CollectionGrid({ title, products }: { title: string; pro
       <SiteHeader />
 
       <section style={{ background: '#ffffff', padding: isMobile ? '20px 16px' : '60px 60px', marginTop: isMobile ? 100 : 50 }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto', textAlign: isMobile ? 'center' : 'left' }}>
+        <div style={{ margin: '0 auto', textAlign: isMobile ? 'center' : 'left' }}>
           <h1 style={{ fontFamily: 'var(--font-dm-sans)', fontSize: isMobile ? 32 : 40, fontWeight: 300, color: 'var(--ink)', lineHeight: 1.2, margin: 0, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
             {title}
           </h1>
@@ -42,7 +42,7 @@ export default function CollectionGrid({ title, products }: { title: string; pro
 
       <section style={{ background: '#ffffff', padding: isMobile ? '20px 16px' : '40px 60px' }}>
         {/* Three products per row on desktop, one on phones. */}
-        <div style={{ maxWidth: 1400, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? 12 : 20 }}>
+        <div style={{ margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? 12 : 20 }}>
           {products.map((p) => (
             <div
               key={p.id}
