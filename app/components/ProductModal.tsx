@@ -1,15 +1,18 @@
 'use client';
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import type { Product } from "@/lib/catalogue";
 import { useDictionary } from "./useDictionary";
 
 // Product details shown over a collection page. Closes on the ✕ button,
-// a click outside, or Escape.
+// a click outside, or Escape. Products with several photos show thumbnails
+// under the main photo.
 export default function ProductModal({ product, isMobile, onClose }: { product: Product; isMobile: boolean; onClose: () => void }) {
   const { country } = useParams<{ country: string }>();
   const t = useDictionary();
+  const photos = product.gallery ?? [product.image];
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -58,8 +61,11 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
               </h2>
 
               {isMobile && (
-                <div style={{ margin: '80px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', maxHeight: 300 }}>
-                  <img src={product.image} alt={product.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                <div style={{ margin: '80px 0' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', maxHeight: 300 }}>
+                    <img src={photos[active]} alt={product.name} style={{ maxWidth: '100%', maxHeight: 300, objectFit: 'contain' }} />
+                  </div>
+                  <Thumbnails photos={photos} active={active} onSelect={setActive} name={product.name} />
                 </div>
               )}
 
@@ -106,8 +112,11 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
           {!isMobile && (
             <>
               {/* Center Column - Image */}
-              <div style={{ flex: 1.44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#ffffff', minWidth: 0 }}>
-                <img src={product.image} alt={product.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+              <div style={{ flex: 1.44, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#ffffff', minWidth: 0, minHeight: 0 }}>
+                <div style={{ flex: 1, minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <img src={photos[active]} alt={product.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                </div>
+                <Thumbnails photos={photos} active={active} onSelect={setActive} name={product.name} />
               </div>
 
               {/* Right Column - Care Instructions */}
@@ -124,6 +133,26 @@ export default function ProductModal({ product, isMobile, onClose }: { product: 
 
         </div>
       </div>
+    </div>
+  );
+}
+
+// Small photos to switch the main photo. Nothing is shown for a single photo.
+function Thumbnails({ photos, active, onSelect, name }: { photos: string[]; active: number; onSelect: (i: number) => void; name: string }) {
+  if (photos.length < 2) return null;
+  return (
+    <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 16, flexShrink: 0 }}>
+      {photos.map((src, i) => (
+        <button
+          key={src}
+          onClick={() => onSelect(i)}
+          aria-label={`${name} ${i + 1}/${photos.length}`}
+          aria-current={i === active}
+          style={{ width: 56, height: 56, padding: 0, border: 'none', background: 'none', cursor: 'pointer', opacity: i === active ? 1 : 0.45, outline: i === active ? '1px solid var(--ink)' : 'none', outlineOffset: 2, transition: 'opacity 0.2s ease' }}
+        >
+          <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        </button>
+      ))}
     </div>
   );
 }

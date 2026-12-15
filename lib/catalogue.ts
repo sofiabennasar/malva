@@ -15,6 +15,9 @@ export interface Product {
   madeIn: string;
   care: string;
   image: string;
+  // Extra photos for the pop-up, shown as thumbnails. `image` stays the
+  // collection tile.
+  gallery?: string[];
   collections: CollectionId[];
 }
 
@@ -47,6 +50,25 @@ export const catalogue: Product[] = [
   { id: 'c-10-1', slug: 'stool-001', name: 'STOOL 001', material: 'Solid Algarrobo Wood and Natural Cowhide', size: '12" x 21" x 12"', description: 'A low-profile stool constructed from solid algarrobo wood with a handwoven natural cowhide seat. The substantial frame and open weave create a balanced contrast between geometric structure and tactile materiality.', madeBy: 'Mariano', madeIn: 'Argentina', care: 'Remove surface dust with a soft, dry cloth or a soft-bristled brush. For small spills, blot immediately with a clean, absorbent cloth. Do not rub, soak, or saturate the cowhide.\nAvoid detergents, solvents, household cleaners, oils, and leather conditioners, as they may alter the color or finish of the natural hide.\nKeep away from prolonged direct sunlight, excessive heat, and high humidity. These conditions may dry, fade, or distort the leather and wood.\nWipe the algarrobo frame with a soft, dry or slightly damp cloth, then dry it immediately. Do not use abrasive cleaners.\nTo preserve the tension and shape of the woven seat, avoid standing on the stool, placing heavy objects on it, or leaving concentrated weight on one area for extended periods.\nNatural variations, subtle stretching, and the development of a patina are inherent to the materials and may evolve with use.', image: '/c-10-1.jpg', collections: ['initialedition'] },
   { id: 'c-10-2', slug: 'bag-005', name: 'BAG 005', material: 'Chaguar Fiber and Alpaca Silver', size: '11" x 7.5"', description: 'A structured pouch hand-knotted from chaguar fiber and finished with a custom-molded alpaca silver plate. The tactile weave contrasts with the smooth metal surface, bringing together two material traditions from northern Argentina.', madeBy: 'Luisa', madeIn: 'Salta, Argentina', care: 'Use a soft, dry cloth or a clean, soft-bristle brush to gently remove surface dust. Work lightly across the weave without pulling or stretching the fibers. Avoid washing, soaking, or applying liquid cleaning products. Chaguar is often colored with natural plant-based pigments, which may shift or bleed when exposed to water. Keep away from prolonged direct sunlight, as it may fade the natural fibers and pigments over time. Avoid damp spaces and sudden changes in temperature or humidity, which can weaken or distort plant fibers.\nIf the piece becomes wet, gently blot excess moisture with a clean, absorbent cloth. Reshape as needed and allow it to air-dry completely in a shaded, well-ventilated space. Do not use direct heat.\nAvoid overfilling or carrying excessively heavy items, as this may stretch the hand-knotted weave. Store flat or lightly filled with clean, acid-free tissue to help preserve the shape.', image: '/c-10-2.jpg', collections: ['initialedition'] },
 ];
+
+// The chaguar purses: one product each, sharing Bag 005's text.
+const bag005 = catalogue.find((p) => p.slug === 'bag-005')!;
+const purseGalleries: Record<string, string[]> = {
+  '001': ['a', 'b', 'c'], '002': ['a', 'b', 'c'], '003': ['a', 'b', 'c'], '004': ['a', 'b', 'c'],
+  '005': ['a', 'b'], '006': ['a', 'b'], '007': ['a', 'b'], '008': ['a', 'b', 'c'],
+  '009': ['a', 'b', 'c'], '010': ['a', 'b', 'c'], '011': ['a', 'b'], '012': ['a', 'b', 'c'],
+};
+for (const [n, letters] of Object.entries(purseGalleries)) {
+  catalogue.push({
+    ...bag005,
+    id: `chaguar-${n}`,
+    slug: `chaguar-${n}`,
+    name: `CHAGUAR ${n}`,
+    image: `/chaguar-${n}.jpg`,
+    gallery: letters.map((l) => `/chaguar-${n}-${l}.jpg`),
+    collections: ['chaguar'],
+  });
+}
 
 export function getProductsInCollection(collection: CollectionId): Product[] {
   return catalogue.filter((p) => p.collections.includes(collection));

@@ -16,6 +16,14 @@ const careChaguar =
 const careDelicate =
   'En las piezas que incorporan plástico reciclado o seda, evitá la fricción, los objetos filosos y las superficies ásperas que puedan enganchar o tirar del tejido. Mantenelas lejos del calor directo: las temperaturas altas pueden deformar el plástico reciclado y debilitar las fibras de seda. No planchar, no usar vapor ni colgar por períodos prolongados.';
 
+// Bag 005 and the chaguar purses share this text.
+const bag005Es: ProductText = {
+  material: 'Fibra de chaguar y alpaca',
+  size: '28 x 19 cm',
+  description: 'Un bolso estructurado, anudado a mano con fibra de chaguar y terminado con una placa de alpaca moldeada a medida. El tejido táctil contrasta con la superficie lisa del metal y reúne dos tradiciones materiales del norte argentino.',
+  care: `${careChaguar}\nEvitá sobrecargarlo o llevar objetos demasiado pesados, ya que esto puede estirar el tejido anudado a mano. Guardalo en plano o ligeramente relleno con papel de seda limpio y libre de ácido para ayudar a conservar su forma.`,
+};
+
 export const productTextEs: Record<string, ProductText> = {
   'throw-001': {
     name: 'MANTA 001',
@@ -59,4 +67,10 @@ export const productTextEs: Record<string, ProductText> = {
     description: 'Una bufanda tejida a mano en telares manuales de tensión con una mezcla de fibra de llama y lana de oveja sin teñir. Su paleta de marrón profundo y negro proviene por completo de la variación natural del color de las fibras, sin tintes sintéticos ni tratamientos químicos.',
     care: `${careLlama} ${careDelicate}`,
   },
+  'bag-005': bag005Es,
 };
+
+// CHAGUAR 001–012 keep their names in Spanish.
+for (let i = 1; i <= 12; i++) {
+  productTextEs[`chaguar-${String(i).padStart(3, '0')}`] = bag005Es;
+}
