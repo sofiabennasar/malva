@@ -64,8 +64,10 @@ for (const [n, letters] of Object.entries(purseGalleries)) {
     id: `chaguar-${n}`,
     slug: `chaguar-${n}`,
     name: `CHAGUAR ${n}`,
-    image: `/chaguar-${n}.jpg`,
-    gallery: letters.map((l) => `/chaguar-${n}-${l}.jpg`),
+    // File names change whenever a photo is replaced, so browsers can't
+    // keep showing a saved copy of the old one.
+    image: `/chaguar-${n}-tile.jpg`,
+    gallery: letters.map((l) => `/chaguar-${n}-${l === 'a' ? 'front' : l}.jpg`),
     collections: ['chaguar'],
   });
 }
