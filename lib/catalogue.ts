@@ -58,7 +58,10 @@ const purseGalleries: Record<string, string[]> = {
   '005': ['a', 'b'], '006': ['a', 'b'], '007': ['a', 'b', 'c'], '008': ['a', 'b', 'c'],
   '009': ['a', 'b', 'c'], '010': ['a', 'b', 'c'], '011': ['a', 'b'], '012': ['a', 'b', 'c'],
 };
+// Purses whose first photo was replaced: their file names get this suffix.
+const replacedFront: Record<string, string> = { '011': '-v2' };
 for (const [n, letters] of Object.entries(purseGalleries)) {
+  const v = replacedFront[n] ?? '';
   catalogue.push({
     ...bag005,
     id: `chaguar-${n}`,
@@ -66,8 +69,8 @@ for (const [n, letters] of Object.entries(purseGalleries)) {
     name: `CHAGUAR ${n}`,
     // File names change whenever a photo is replaced, so browsers can't
     // keep showing a saved copy of the old one.
-    image: `/chaguar-${n}-tile.jpg`,
-    gallery: letters.map((l) => `/chaguar-${n}-${l === 'a' ? 'front' : l}.jpg`),
+    image: `/chaguar-${n}-tile${v}.jpg`,
+    gallery: letters.map((l) => `/chaguar-${n}-${l === 'a' ? `front${v}` : l}.jpg`),
     collections: ['chaguar'],
   });
 }
