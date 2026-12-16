@@ -9,7 +9,7 @@ import type { Product } from "@/lib/catalogue";
 
 // A collection's products in a simple grid, in the style of Initial Edition:
 // the name shows on hover and a click opens the product pop-up.
-export default function CollectionGrid({ title, products }: { title: string; products: Product[] }) {
+export default function CollectionGrid({ title, products, tileAspect = '330 / 428' }: { title: string; products: Product[]; tileAspect?: string }) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const isMobile = useIsMobile();
 
@@ -47,7 +47,7 @@ export default function CollectionGrid({ title, products }: { title: string; pro
             <div
               key={p.id}
               className="product-item"
-              style={{ aspectRatio: '330 / 428', overflow: 'hidden', background: '#ddd', cursor: 'pointer' }}
+              style={{ aspectRatio: tileAspect, overflow: 'hidden', background: '#ddd', cursor: 'pointer' }}
               onClick={() => setSelectedProduct(p)}
             >
               <img src={p.image} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />

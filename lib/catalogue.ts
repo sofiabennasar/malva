@@ -55,7 +55,7 @@ export const catalogue: Product[] = [
 const bag005 = catalogue.find((p) => p.slug === 'bag-005')!;
 const purseGalleries: Record<string, string[]> = {
   '001': ['a', 'b', 'c'], '002': ['a', 'b', 'c'], '003': ['a', 'b', 'c'], '004': ['a', 'b', 'c'],
-  '005': ['a', 'b'], '006': ['a', 'b'], '007': ['a', 'b'], '008': ['a', 'b', 'c'],
+  '005': ['a', 'b'], '006': ['a', 'b'], '007': ['a', 'b', 'c'], '008': ['a', 'b', 'c'],
   '009': ['a', 'b', 'c'], '010': ['a', 'b', 'c'], '011': ['a', 'b'], '012': ['a', 'b', 'c'],
 };
 for (const [n, letters] of Object.entries(purseGalleries)) {

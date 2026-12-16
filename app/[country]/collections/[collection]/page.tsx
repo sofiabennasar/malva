@@ -40,6 +40,7 @@ export default async function CollectionPage({ params }: PageProps<'/[country]/c
   return (
     <CollectionGrid
       title={collection.name[language]}
+      tileAspect={'tileAspect' in collection ? collection.tileAspect : undefined}
       products={getProductsInCollection(collection.id).map((p) => localizeProduct(p, language))}
     />
   );

@@ -22,6 +22,8 @@ export const collections = [
     name: { en: 'Chaguar', es: 'Chaguar' },
     markets: ['us', 'ar'],
     cover: '/cover-chaguar.jpg',
+    // Product tiles are landscape here (the purse photos), portrait elsewhere.
+    tileAspect: '428 / 330',
   },
   {
     id: 'throws',
@@ -34,6 +36,7 @@ export const collections = [
   name: Record<Language, string>;
   markets: readonly Market[];
   cover: string | undefined;
+  tileAspect?: string;
 }[];
 
 export type Collection = (typeof collections)[number];
