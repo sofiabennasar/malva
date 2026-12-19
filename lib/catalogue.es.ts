@@ -69,6 +69,27 @@ export const productTextEs: Record<string, ProductText> = {
     care: `${careLlama} ${careDelicate}`,
   },
   'bag-005': bag005Es,
+  'rug-001': {
+    name: 'ALFOMBRA 001',
+    material: 'Lana de oveja',
+    size: '61 x 91 cm',
+    description: 'Tejida en telar con lana de oveja cruda, con la técnica tradicional de baetón, y teñida con pigmentos botánicos y minerales. Bloques alternados en terracota, rosa pálido y beige crean una composición rítmica, con campos de color equilibrados que realzan la textura del tejido.',
+    care: careLlama,
+  },
+  'rug-002': {
+    name: 'ALFOMBRA 002',
+    material: 'Lana de oveja',
+    size: '61 x 91 cm',
+    description: 'Tejida en telar con lana de oveja cruda, con la técnica tradicional de baetón, y teñida con pigmentos botánicos y minerales. Franjas negras que se repiten sobre tonos rosa pálido y blanco cálido crean una composición estructurada, de ritmo gráfico marcado.',
+    care: careLlama,
+  },
+  'rug-003': {
+    name: 'ALFOMBRA 003',
+    material: 'Lana de oveja',
+    size: '122 x 183 cm',
+    description: 'Tejida en telar con lana de oveja cruda, con la técnica tradicional de baetón, y teñida con pigmentos botánicos y minerales. Motivos negros contrastan con un fondo blanco cálido y crean una composición gráfica que equilibra la técnica tradicional con una mirada contemporánea.',
+    care: careLlama,
+  },
 };
 
 // CHAGUAR 001–012 keep their names in Spanish.
