@@ -37,8 +37,9 @@ export default function CollectionGrid({ title, intro, products, tileAspect = '3
           <h1 style={{ fontFamily: 'var(--font-dm-sans)', fontSize: isMobile ? 32 : 40, fontWeight: 300, color: 'var(--ink)', lineHeight: 1.2, margin: 0, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
             {title}
           </h1>
+          {/* Intro: on desktop as wide as the first two columns of the grid. */}
           {intro && (
-            <div style={{ maxWidth: 640, margin: isMobile ? '16px auto 0' : '24px 0 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div style={{ maxWidth: isMobile ? 640 : 'calc((100% - 40px) * 2 / 3 + 20px)', margin: isMobile ? '16px auto 0' : '24px 0 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
               {intro.split('\n\n').map((para) => (
                 <p key={para} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
                   {para}
