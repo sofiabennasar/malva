@@ -15,7 +15,7 @@ export const collections = [
     id: 'rugs',
     name: { en: 'Rugs', es: 'Alfombras' },
     markets: ['us', 'ar'],
-    cover: undefined,
+    cover: '/cover-rugs.jpg',
   },
   {
     id: 'tramas',
