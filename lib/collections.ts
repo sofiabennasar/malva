@@ -18,7 +18,7 @@ export const collections = [
     cover: undefined,
   },
   {
-    id: 'chaguar',
+    id: 'tramas',
     name: { en: 'Tramas: Chaguar & Alpaca', es: 'Tramas: Chaguar & Alpaca' },
     markets: ['us', 'ar'],
     cover: '/cover-chaguar.jpg',
@@ -31,7 +31,7 @@ export const collections = [
     tileAspect: '428 / 330',
   },
   {
-    id: 'throws',
+    id: 'puna',
     name: { en: 'Puna: Handwoven Throws', es: 'Puna: Tejidos A Mano' },
     markets: ['us', 'ar'],
     cover: '/c-2-1.jpg',

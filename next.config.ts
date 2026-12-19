@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Collections renamed: old addresses keep working.
+  async redirects() {
+    return [
+      { source: '/:country(us|ar)/collections/throws', destination: '/:country/collections/puna', permanent: true },
+      { source: '/:country(us|ar)/collections/chaguar', destination: '/:country/collections/tramas', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
