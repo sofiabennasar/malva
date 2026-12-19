@@ -1,6 +1,7 @@
 import type { CollectionId } from './collections';
 import type { Language } from './markets';
 import { productTextEs, type ProductText } from './catalogue.es';
+import { purseSizes } from './purseSizes';
 
 // Every product on the site. Order matters: the Initial Editions page lays
 // products out by their position in this list.
@@ -68,6 +69,7 @@ for (const [n, letters] of Object.entries(purseGalleries)) {
     slug: `chaguar-${n}`,
     name: `CHAGUAR ${n}`,
     madeBy: 'Luisa & Sayani',
+    size: purseSizes[n][0],
     // File names change whenever a photo is replaced, so browsers can't
     // keep showing a saved copy of the old one.
     image: `/chaguar-${n}-tile${v}.jpg`,

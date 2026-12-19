@@ -1,4 +1,5 @@
 import type { Product } from './catalogue';
+import { purseSizes } from './purseSizes';
 
 // Spanish text for products on the Argentina site, by product slug.
 // Any field left out shows the English text from lib/catalogue.ts.
@@ -72,5 +73,6 @@ export const productTextEs: Record<string, ProductText> = {
 
 // CHAGUAR 001–012 keep their names in Spanish.
 for (let i = 1; i <= 12; i++) {
-  productTextEs[`chaguar-${String(i).padStart(3, '0')}`] = { ...bag005Es, madeBy: 'Luisa & Sayani' };
+  const n = String(i).padStart(3, '0');
+  productTextEs[`chaguar-${n}`] = { ...bag005Es, madeBy: 'Luisa & Sayani', size: purseSizes[n][1] };
 }
