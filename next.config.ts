@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:country(us|ar)/collections/throws', destination: '/:country/collections/puna', permanent: true },
       { source: '/:country(us|ar)/collections/chaguar', destination: '/:country/collections/tramas', permanent: true },
+      { source: '/:country(us|ar)/collections/rugs', destination: '/:country/collections/quebrada', permanent: true },
     ];
   },
 };

@@ -12,10 +12,14 @@ export const collections = [
     cover: '/c-1-1.jpg',
   },
   {
-    id: 'rugs',
-    name: { en: 'Rugs', es: 'Alfombras' },
+    id: 'quebrada',
+    name: { en: 'Quebrada: Handwoven Wool Rugs', es: 'Quebrada: Alfombras de lana tejidas a mano' },
     markets: ['us', 'ar'],
     cover: '/cover-rugs.jpg',
+    intro: {
+      en: 'Inspired by the colors and contours of northern Argentina’s landscapes, the Quebrada collection brings together handwoven wool rugs that pair traditional craftsmanship with a contemporary aesthetic.\n\nEach rug is woven on a loom using the traditional baetón technique and dyed with botanical and mineral pigments. Geometric patterns, bold contrasts, and natural hues bring depth, warmth, and character to any interior.\n\nSubtle variations in color and texture, inherent to the handcrafted process, make each rug one of a kind.',
+      es: 'Inspirada en los colores y las formas del paisaje del norte argentino, la colección Quebrada reúne alfombras de lana de oveja que combinan técnicas tradicionales con una estética contemporánea.\n\nCada pieza se teje en telar mediante la técnica tradicional de baetón y se tiñe con pigmentos botánicos y minerales. Las formas geométricas, los contrastes y las tonalidades naturales aportan profundidad, calidez y carácter a los espacios.\n\nLas sutiles variaciones de color y textura, propias del proceso artesanal, hacen de cada alfombra una pieza única.',
+    },
   },
   {
     id: 'tramas',
