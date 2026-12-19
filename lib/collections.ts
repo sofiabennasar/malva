@@ -23,9 +23,8 @@ export const collections = [
     markets: ['us', 'ar'],
     cover: '/cover-chaguar.jpg',
     // Shown under the title. Paragraphs are separated by a blank line.
-    // English is a draft translation of the Spanish.
     intro: {
-      en: 'The natural texture of chaguar meets the shine of alpaca silver in a collection of purses with a timeless design.\n\nWe created this collection with Luisa and Sayani, two artisans from Salta who bring their craft and knowledge to every design. Luisa weaves the chaguar and Sayani shapes the alpaca silver. In Buenos Aires, we bring the two materials together to give life to each purse.\n\nProduced in small series, the purses keep the subtle variations of handwork that make each one a unique piece.',
+      en: 'The natural texture of chaguar meets the subtle sheen of alpaca silver in a collection of timeless handbags.\n\nWe created this collection in collaboration with Luisa and Sayani, two artisans from Salta, Argentina. Luisa handweaves the chaguar, while Sayani shapes the alpaca silver by hand. Each design is developed together and brought to life in Buenos Aires, where the two materials come together.\n\nMade in small batches, each handbag carries the subtle variations of handcraftsmanship that make it truly one of a kind.',
       es: 'La textura natural del chaguar y el brillo de la alpaca se encuentran en una colección de carteras de diseño atemporal.\n\nCreamos esta colección junto a Luisa y Sayani, dos artesanas salteñas que aportan su oficio y saber a cada diseño. Luisa teje el chaguar y Sayani da forma a la alpaca. En Buenos Aires, unimos ambos materiales para dar vida a cada cartera.\n\nProducidas en pequeñas series, las carteras conservan las sutiles variaciones del trabajo hecho a mano, que hacen de cada una una pieza única.',
     },
     // Product tiles are landscape here (the purse photos), portrait elsewhere.
