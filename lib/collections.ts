@@ -32,7 +32,7 @@ export const collections = [
   },
   {
     id: 'throws',
-    name: { en: 'Throws', es: 'Mantas' },
+    name: { en: 'Puna: Handwoven Throws', es: 'Puna: tejidos a mano' },
     markets: ['us', 'ar'],
     cover: '/c-2-1.jpg',
   },
