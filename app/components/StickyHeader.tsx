@@ -29,7 +29,7 @@ export default function StickyHeader() {
       {/* Sticky header */}
       <header style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1100, // above the page header (1000)
-        background: 'var(--linen)', padding: isMobile ? '18px 16px' : '18px 48px',
+        background: '#ffffff', padding: isMobile ? '18px 16px' : '18px 48px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         borderBottom: '1px solid var(--bone)',
         transform: visible ? 'translateY(0)' : 'translateY(-100%)',
