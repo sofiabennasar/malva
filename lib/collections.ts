@@ -35,6 +35,10 @@ export const collections = [
     name: { en: 'Puna: Handwoven Throws', es: 'Puna: Tejidos A Mano' },
     markets: ['us', 'ar'],
     cover: '/c-2-1.jpg',
+    intro: {
+      en: 'The rich natural fibers of northern Argentina come together in a collection of throws that bring warmth, texture, and character to contemporary spaces.\n\nIn Salta, chaguar and llama wool are woven together to create distinctive textures. In Tucumán and Catamarca, a traditional brushing technique brings out the exceptional softness of llama fiber.\n\nAt Estudio Malva, we designed each piece to celebrate the materials and craftsmanship unique to each region. Custom colors and combinations are also available upon request.\n\nVersatile and timeless, these throws can be draped over a bed, layered on a sofa, spread across the floor, or simply wrapped around you for warmth.',
+      es: 'La riqueza de las fibras naturales del norte argentino se traduce en una colección de mantas que aportan calidez, textura y carácter a los espacios contemporáneos.\n\nEn Salta, el chaguar y la lana de llama se combinan en tejidos de texturas únicas. En Tucumán y Catamarca, la técnica del cepillado revela una suavidad excepcional en la fibra de llama.\n\nDiseñamos cada pieza en Estudio Malva para destacar los materiales y saberes propios de cada región. Las mantas también pueden realizarse por encargo, en distintos colores y combinaciones.\n\nVersátiles y atemporales, pueden vestir una cama, acompañar un sillón, extenderse sobre el piso o simplemente envolvernos en su calidez.',
+    },
   },
 ] as const satisfies readonly {
   id: string;
