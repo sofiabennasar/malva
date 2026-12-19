@@ -19,7 +19,7 @@ export const collections = [
   },
   {
     id: 'chaguar',
-    name: { en: 'Chaguar', es: 'Chaguar' },
+    name: { en: 'Tramas: Chaguar & Alpaca', es: 'Tramas: Chaguar & Alpaca' },
     markets: ['us', 'ar'],
     cover: '/cover-chaguar.jpg',
     // Shown under the title. Paragraphs are separated by a blank line.
