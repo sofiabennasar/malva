@@ -9,7 +9,7 @@ import type { Product } from "@/lib/catalogue";
 
 // A collection's products in a simple grid, in the style of Initial Edition:
 // the name shows on hover and a click opens the product pop-up.
-export default function CollectionGrid({ title, products, tileAspect = '330 / 428' }: { title: string; products: Product[]; tileAspect?: string }) {
+export default function CollectionGrid({ title, intro, products, tileAspect = '330 / 428' }: { title: string; intro?: string; products: Product[]; tileAspect?: string }) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const isMobile = useIsMobile();
 
@@ -37,6 +37,15 @@ export default function CollectionGrid({ title, products, tileAspect = '330 / 42
           <h1 style={{ fontFamily: 'var(--font-dm-sans)', fontSize: isMobile ? 32 : 40, fontWeight: 300, color: 'var(--ink)', lineHeight: 1.2, margin: 0, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
             {title}
           </h1>
+          {intro && (
+            <div style={{ maxWidth: 640, margin: isMobile ? '16px auto 0' : '24px 0 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+              {intro.split('\n\n').map((para) => (
+                <p key={para} style={{ fontFamily: 'var(--font-archivo)', fontSize: isMobile ? 14 : 15, lineHeight: 1.85, color: 'var(--ink)', margin: 0 }}>
+                  {para}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
