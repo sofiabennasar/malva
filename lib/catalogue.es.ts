@@ -4,7 +4,7 @@ import type { Product } from './catalogue';
 // Any field left out shows the English text from lib/catalogue.ts.
 // Draft translation: review before publishing. Sizes are converted to
 // centimetres, rounded.
-export type ProductText = Partial<Pick<Product, 'name' | 'material' | 'size' | 'description' | 'madeIn' | 'care'>>;
+export type ProductText = Partial<Pick<Product, 'name' | 'material' | 'size' | 'description' | 'madeBy' | 'madeIn' | 'care'>>;
 
 const careLlama =
   'Limpiá zonas pequeñas con agua fría y un jabón suave. Para un lavado completo, lavá a mano con cuidado, sin frotar, retorcer ni escurrir. Quitá el exceso de agua presionando la pieza entre toallas limpias. Dale forma y secala en plano, en un lugar ventilado, lejos del calor directo y del sol. No usar lavandina, secarropas ni plancha. Es normal que la lana natural suelte algo de pelusa al principio; no la tires con la mano.';
@@ -72,5 +72,5 @@ export const productTextEs: Record<string, ProductText> = {
 
 // CHAGUAR 001–012 keep their names in Spanish.
 for (let i = 1; i <= 12; i++) {
-  productTextEs[`chaguar-${String(i).padStart(3, '0')}`] = bag005Es;
+  productTextEs[`chaguar-${String(i).padStart(3, '0')}`] = { ...bag005Es, madeBy: 'Luisa & Sayani' };
 }

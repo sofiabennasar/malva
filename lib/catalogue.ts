@@ -67,6 +67,7 @@ for (const [n, letters] of Object.entries(purseGalleries)) {
     id: `chaguar-${n}`,
     slug: `chaguar-${n}`,
     name: `CHAGUAR ${n}`,
+    madeBy: 'Luisa & Sayani',
     // File names change whenever a photo is replaced, so browsers can't
     // keep showing a saved copy of the old one.
     image: `/chaguar-${n}-tile${v}.jpg`,
